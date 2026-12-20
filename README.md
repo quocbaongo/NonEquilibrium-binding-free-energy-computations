@@ -28,8 +28,31 @@ From this point onward, each of the four systems: Rab24-Mg²⁺GTP complex carry
 
 **Figure.** Illustration of computational workflow for evaluating the mutation-induced change in Rab24-Mg²⁺GTP binding free energy. The workflow comprises three stages. Stage 1 aims for equilibrating the structures of WT and MT Rab24 proteins in their bound and unbound states. Stage 2 focuses on extensive conformational sampling to generate representative structural ensembles for each system. In stage 3, multiple nonequilibrium forward and reverse alchemical transitions are performed on configurations extracted from the Stage 2 simulation trajectories. The schematic illustrating Stage 3 of the workflow was adapted and modified from figure 4 in the work of [[1]][ref1].
 
+### Stage 1
 
+The first stage, which was aimed for system equilibration, consists of the sequential steps:
 
+1. Energy minimization using the steepest descent algorithm,
+2. 1 ns of equilibration simulation under NPT condition with the presence of position restraints implemented on the heavy atoms of Rab24 and GTP molecule, and Mg²⁺ ion,
+3. 10 ns of unrestrained MD simulation under NPT condition.
+
+All the simulations in this stage were performed at 300 K.
+
+### Stage 2
+
+The second stage of the workflow focused on achieving extensive conformational sampling for both the WT and MT Rab24 when in bound and unbound states. The structural ensembles generated during this stage contain relevant structural conformations of the WT and MT Rab24, and its extent determines the accuracy of resulting binding free‑energy change.
+
+As a simulated molecule can be easily trapped in its local free-energy minimum configurations, a single standard MD simulation of the molecule can hardly explore its whole conformational landscape. To address this limitation, we adopted a simple but effective sampling strategy that was previously employed in studies of biomolecular systems [[8]][ref8], [[9]][ref9]. This strategy consisted of multiple independent MD simulations of the bound and unbound Rab24 protein. Each simulation was initiated with different random seeds for velocity and different starting conformations of Rab24 protein.
+
+To generate various initial starting conformations for subsequent conformational sampling of Rab24 in bound or unbound state, a short (1 ns) unrestrained MD simulation under NPT condition was performed at an elevated temperature of 398 K. The equilibrated structures obtained from Stage 1 of the workflow served as the starting points for this high temperature run. From the resulting trajectory of each high-temperature simulation (conducted either on the unbound Rab24 or on the Rab24-Mg²⁺GTP complex), 11 structural frames were extracted equidistantly. Each extracted frame then served as the initial structure for another 100 ns equilibrium MD simulation carried out at 300 K under NPT condition. Thus, for each of the four systems including WT and MT Rab24-Mg²⁺GTP and WT and MT free Rab24, a total simulation time of 11 × 100 ns = 1,100 ns was conducted.
+
+### Stage 3
+
+Once the equilibrium simulations for conformational sampling purpose were completed, non-equilibrium simulations (Stage 3) were initiated. The simulations started with extracting 9 structural frames that are equidistant in time along each of the simulation trajectories generated in Stage 2. In total, this yielded 99 distinct starting configurations per simulated system. Each configuration was then used as the initial structure of Rab24 for a 1‑ns non-equilibrium transition. During the transition, Rab24 conformations starting at λ = 0 (WT amino acid state) were alchemically transformed into λ = 1 (MT amino acid state). Meanwhile, those starting at λ = 1 underwent the reverse transformation to λ = 0. In each transformation, the derivatives of system Hamiltonian with respect to λ parameter (dH/dλ) were recorded and subsequently used to compute the work associated with the transformation. The free energy differences between the WT and MT states, corresponding to the ΔG<sub>unbound</sub><sup>mutation</sup> or ΔG<sub>bound</sub><sup>mutation</sup>, depending on the system were estimated from the collected work using the Bennett acceptance ratio estimator [[10]][ref10].
+
+### Simulation parameters
+
+All simulations performed in this simulation workflow, except for the energy minimization, were performed using the stochastic leap‑frog integrator with a 2‑fs timestep. During the simulations employing position restraints, pressure was maintained at 1 atm using the Berendsen pressure coupling [[11]][ref11]. On the other hand, constant pressure at 1 atm was maintained using Parrinello–Rahman pressure coupling in the unrestrained production MD simulations [[12]][ref12].
 
 ## References
 
