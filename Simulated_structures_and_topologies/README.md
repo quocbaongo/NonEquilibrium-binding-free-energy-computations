@@ -12,7 +12,7 @@ The GTP topology was generated separately in AMBER format and then converted to 
 
 ### 2.1 Parameter files
 
-`GTP.prep` and `phos.frcmod` are downloaded from the [AMBER Parameter Database][apd] maintained by the Bryce group, where they are listed under *Cofactors* as "GTP (revised phosphate parameters)". These are the revised polyphosphate parameters of [Meagher, Redman and Carlson](https://pubmed.ncbi.nlm.nih.gov/12759902/), which extend the AMBER force field to polyphosphorylated molecules such as GTP.
+`GTP.prep` and `phos.frcmod` are downloaded from the [AMBER Parameter Database](http://amber.manchester.ac.uk) maintained by the Bryce group, where they are listed under *Cofactors* as "GTP (revised phosphate parameters)". These are the revised polyphosphate parameters of [Meagher, Redman and Carlson](https://pubmed.ncbi.nlm.nih.gov/12759902/), which extend the AMBER force field to polyphosphorylated molecules such as GTP.
 
 ### 2.2 AMBER topology with `tleap`
 
