@@ -39,8 +39,6 @@ This produces:
 | `GTP.inpcrd` | AMBER coordinates for GTP |
 | `GTP_h_GMX.pdb` | GTP coordinates in PDB format |
 
-The `list` command is only a check: it prints the units currently loaded, so that `gtp` can be confirmed before saving.
-
 ### 2.3 Conversion to GROMACS format
 
 ```bash
