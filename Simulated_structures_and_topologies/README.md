@@ -4,7 +4,7 @@ This directory documents the preparation of the starting structures and ligand p
 
 ## 1. Homology modelling of Rab24
 
-The GTP-bound conformation of Rab24 was built by homology modelling, using the structure of human Rab5a in complex with Mg²⁺ and a non-hydrolysable GTP analogue (PDB ID: [1R2Q][https://pubmed.ncbi.nlm.nih.gov/14684892/]) as the template.
+The GTP-bound conformation of Rab24 was built by homology modelling, using the structure of human Rab5a in complex with Mg²⁺ and a non-hydrolysable GTP analogue (PDB ID: [1R2Q](https://pubmed.ncbi.nlm.nih.gov/14684892/)) as the template.
 
 1R2Q is the GTPase domain of human Rab5a, refined at 1.05 Å resolution [[1]][ref1]. The nucleotide bound in this structure is GppNHp (PDB chemical component `GNP`), a non-hydrolysable GTP analogue, together with one Mg²⁺ ion. The analogue was replaced by GTP in the Rab24 model.
 
