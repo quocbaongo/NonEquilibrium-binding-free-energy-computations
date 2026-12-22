@@ -9,8 +9,9 @@ The computational workflows for the bound and unbound states of Rab24 are stored
 ├── README.md
 ├── figures/
 │   └── MD_workflow.png
-├── GTPBound/       # workflow for the Rab24 in bound state
-└── FreeProtein/    # workflow for Rab24 in unbound state
+├── GTPBound/                                     # workflow for the Rab24 in bound state
+├── FreeProtein/                                  # workflow for Rab24 in unbound state
+└── Simulated_structures_and_topologies/          # starting structures for Rab24 protein, gtp and Mg2+ ion and gtp molecule's Gromacs simulation topology
 ```
 
 - **Bound Rab24 (Rab24-Mg²⁺GTP complex):** [`GTPBound/`](GTPBound)
